@@ -1,0 +1,23 @@
+# detector/log_reader.py
+import time
+import os
+
+def follow(logfile_path):
+    """Continuously yield new lines appended to the log file."""
+    with open(logfile_path, "r") as file:
+        # Move to the end of file so we only get new lines
+        file.seek(0, os.SEEK_END)
+        Print(f"[DEBUG] Following log file: {logfile_path}")
+        while True:
+            line = file.readline()
+            if not line:
+                time.sleep(0.5)
+                continue
+            print(f"[DEBUG} New line detected: {line.strip()}")
+            yield line
+
+def read_logs(log_path):
+    """Generator to stream new log lines from a file."""
+    for line in follow(log_path):
+        yield line
+
